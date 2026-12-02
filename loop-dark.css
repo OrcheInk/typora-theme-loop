@@ -93,11 +93,21 @@ span.ion-close-round {
   margin: 0 auto;
   padding: 20px 30px 40px 30px;
   counter-reset: h2;
+  /* 正文：英文走 Noto Sans，中文落微软雅黑。仅影响编辑区，侧边栏与菜单不变。 */
+  font-family: "Noto Sans", "Microsoft YaHei", sans-serif;
 }
 
 #write p {
   line-height: 1.6rem;
   word-spacing: 0.05rem;
+}
+
+/* 正文英文用 Noto Sans 真斜体；font-synthesis-style: none 阻止浏览器把
+   没有斜体字形的中文（微软雅黑）合成倾斜，所以中文仍是正体。 */
+#write p,
+#write li {
+  font-style: italic;
+  font-synthesis-style: none;
 }
 
 #write ol li {
