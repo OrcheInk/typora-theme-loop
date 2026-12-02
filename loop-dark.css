@@ -87,27 +87,30 @@ span.ion-close-round {
   color: #fff;
 }
 
+/* 正文字体：Noto Sans 斜体字形随主题打包（fonts/NotoSans-Italic.ttf，SIL OFL 1.1）。
+   不用 font-style: italic —— Typora 1.2.4 的 Chromium 不支持 font-synthesis-style，
+   会把没有斜体字形的中文合成倾斜。这里让英文直接落在斜体字形文件上，中文照旧用雅黑正体。 */
+@font-face {
+  font-family: "LoopBodyText";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./loop-dark/fonts/NotoSans-Italic.ttf") format("truetype");
+}
+
 /* ========== 编辑器区域 ========== */
 #write {
   max-width: 860px;
   margin: 0 auto;
   padding: 20px 30px 40px 30px;
   counter-reset: h2;
-  /* 正文：英文走 Noto Sans，中文落微软雅黑。仅影响编辑区，侧边栏与菜单不变。 */
-  font-family: "Noto Sans", "Microsoft YaHei", sans-serif;
+  /* 英文走打包的 Noto Sans 斜体，中文落微软雅黑正体。仅影响编辑区。 */
+  font-family: "LoopBodyText", "Noto Sans", "Microsoft YaHei", sans-serif;
 }
 
 #write p {
   line-height: 1.6rem;
   word-spacing: 0.05rem;
-}
-
-/* 正文英文用 Noto Sans 真斜体；font-synthesis-style: none 阻止浏览器把
-   没有斜体字形的中文（微软雅黑）合成倾斜，所以中文仍是正体。 */
-#write p,
-#write li {
-  font-style: italic;
-  font-synthesis-style: none;
 }
 
 #write ol li {
